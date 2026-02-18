@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>Registration Form</title>
+        <style>
+        .errorlist { color: red; }
+
+        .alert {
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-radius: 5px;
+            text-align: center;
+        }
+
+        .alert-success {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .alert-error {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <h1>Registration Form</h1>
+            {% if messages %}
+                {% for message in messages %}<div class="alert alert-{{ message.tags }}">{{ message }}</div>{% endfor %}
+            {% endif %}
+            <form id="registrationForm"
+                  method="POST"
+                  enctype="multipart/form-data"
+                  onsubmit="return handleSubmit();">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit">Submit</button>
+            </form>
+        </div>
+        <script>
+function handleSubmit() {
+    const form = document.getElementById("registrationForm");
+    const formData = new FormData(form);
+
+    const name = formData.get('name');
+    const email = formData.get('email');
+    const age = formData.get('age');
+
+    if (!name || name.length < 3) {
+        alert("Name must be at least 3 characters");
+        return false;
+    }
+
+    if (!email || !email.includes("@")) {
+        alert("Enter a valid email");
+        return false;
+    }
+
+    if (!age || age < 18) {
+        alert("Age must be 18 or above");
+        return false;
+    }
+
+    return true;
+}
+        </script>
+    </body>
+</html>
